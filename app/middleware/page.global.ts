@@ -1,8 +1,5 @@
 export default defineNuxtRouteMiddleware((to, from) => {
 
-
-    console.log(to);
-
     if (to.matched.length === 0) {
         throw createError({
             statusCode: 404,
@@ -10,16 +7,13 @@ export default defineNuxtRouteMiddleware((to, from) => {
         })
     }
 
+    console.log(to);
 
 
 
 
-    const store = useAuthStore()
-    //####  Runs on every route
+
+    // const store = useAuthStore()
     // return abortNavigation('Page is blocked')
     // return navigateTo('/')
-
-
-    // console.log('Global middleware:', to.path, from.path)
-
 })

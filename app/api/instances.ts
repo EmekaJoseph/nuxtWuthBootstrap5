@@ -1,14 +1,14 @@
 import axios from 'axios';
 // @ts-ignore
-// import Cookies from 'js-cookie';
+import Cookies from 'js-cookie';
 import { type ProgressFinisher, useProgress } from '@marcoschulte/vue3-progress';
 
 const progresses = [] as ProgressFinisher[];
 
 
 // const hostURL = import.meta.env.VITE_API_URL;
-const hostURL = 'https://google';
-const apiURL = `${hostURL}/api/`;
+const hostURL = 'https://attendly-backend.onrender.com';
+const apiURL = `${hostURL}/api/alt-auth/`;
 
 const getHeaders = (type: 'json' | 'form') => ({
     Accept: 'application/json',
@@ -27,9 +27,7 @@ const $instanceSilent = createAxiosInstance('json');
 const $instanceForm = createAxiosInstance('form');
 
 const setAuthAndStartProgress = (config: any) => {
-    const authStore = useAuthStore()
-    // const token = Cookies.get(authStore.cookieValues.tokenName);
-    const token = authStore.profileName;
+    const token = Cookies.get('');
     if (token) config.headers.Authorization = `Bearer ${token}`;
 
     progresses.push(useProgress().start());

@@ -1,40 +1,25 @@
 <template>
-    <div class="min-vh-100 main-bg">
-        <div class="container ">
-            <div class="min-vh-100 d-flex justify-content-center align-items-center">
-                <!-- <img width="20" src="~/assets/images/stadium.jpg" alt="Discover Nuxt"> -->
-                <nuxt-link class="btn btn-danger" to="/account/login">
-                    LOGIN
-                </nuxt-link>
+    <nuxt-layout name="landing-layout">
+        <landing-hero-component />
 
-            </div>
+        <div id="landing-about"></div>
+        <landing-about-us-component />
+
+        <div id="landing-events"></div>
+        <landing-events-component />
+
+        <div id="landing-blog"></div>
+        <landing-blog-component />
+
+        <div id="landing-faqs"></div>
+        <landing-faqs-component />
+
+        <div id="landing-clients"></div>
+        <landing-clients-component />
+
+        <div class="container py-5">
+            <landing-subscribe-component />
         </div>
-    </div>
+    </nuxt-layout>
+
 </template>
-
-<style scoped>
-.main-bg {
-    background: url('~/assets/images/stadium.jpg') center/cover no-repeat;
-    position: relative;
-}
-
-
-.main-bg::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.578);
-    /* Black with 50% opacity */
-    backdrop-filter: blur(1px);
-    /* Blur effect */
-    z-index: 1;
-}
-
-.main-bg>* {
-    position: relative;
-    z-index: 2;
-}
-</style>
